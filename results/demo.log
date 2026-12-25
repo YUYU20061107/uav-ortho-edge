@@ -1,0 +1,21 @@
+frame 10/40  coverage=42.0%
+frame 20/40  coverage=63.8%
+frame 30/40  coverage=85.9%
+frame 40/40  coverage=99.7%
+{
+  "frames": 40,
+  "coverage_pct": 99.72,
+  "psnr_db_covered": 25.73,
+  "seam_mae_mean": 8.881,
+  "seam_mae_p95": 11.542,
+  "reprojection_err_px_mean": 2.206,
+  "reprojection_err_px_p95": 3.703,
+  "frame_latency_ms_mean": 24.44,
+  "frame_latency_ms_p95": 30.02,
+  "throughput_fps_this_cpu": 40.9
+}
+edge budget (analytic estimate):
+  Jetson Nano class (0.47 TFLOPS FP16, 4 GB): ~617.3 fps, ~1.62 ms/frame, mosaic state 12.6 MB (float32)
+  Jetson Orin Nano class (20 TOPS, 8 GB): ~647.2 fps, ~1.55 ms/frame, mosaic state 12.6 MB (float32)
+  Jetson Orin NX class (100 TOPS, 16 GB): ~653.6 fps, ~1.53 ms/frame, mosaic state 12.6 MB (float32)
+  Raspberry Pi 5 class (CPU, 8 GB): ~535.1 fps, ~1.87 ms/frame, mosaic state 12.6 MB (float32)

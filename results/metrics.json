@@ -1,0 +1,46 @@
+{
+  "seed": 11,
+  "pose_sigma_px": 1.5,
+  "metrics_measured": {
+    "frames": 40,
+    "coverage_pct": 99.72,
+    "psnr_db_covered": 25.73,
+    "seam_mae_mean": 8.881,
+    "seam_mae_p95": 11.542,
+    "reprojection_err_px_mean": 2.206,
+    "reprojection_err_px_p95": 3.703,
+    "frame_latency_ms_mean": 24.44,
+    "frame_latency_ms_p95": 30.02,
+    "throughput_fps_this_cpu": 40.9
+  },
+  "edge_budget_analytic_estimate": {
+    "Jetson Nano class (0.47 TFLOPS FP16, 4 GB)": {
+      "est_fps": 617.3,
+      "est_latency_ms_per_frame": 1.62,
+      "mosaic_state_mb_float64": 25.2,
+      "mosaic_state_mb_float32": 12.6,
+      "ram_gb": 4
+    },
+    "Jetson Orin Nano class (20 TOPS, 8 GB)": {
+      "est_fps": 647.2,
+      "est_latency_ms_per_frame": 1.55,
+      "mosaic_state_mb_float64": 25.2,
+      "mosaic_state_mb_float32": 12.6,
+      "ram_gb": 8
+    },
+    "Jetson Orin NX class (100 TOPS, 16 GB)": {
+      "est_fps": 653.6,
+      "est_latency_ms_per_frame": 1.53,
+      "mosaic_state_mb_float64": 25.2,
+      "mosaic_state_mb_float32": 12.6,
+      "ram_gb": 16
+    },
+    "Raspberry Pi 5 class (CPU, 8 GB)": {
+      "est_fps": 535.1,
+      "est_latency_ms_per_frame": 1.87,
+      "mosaic_state_mb_float64": 25.2,
+      "mosaic_state_mb_float32": 12.6,
+      "ram_gb": 8
+    }
+  }
+}
