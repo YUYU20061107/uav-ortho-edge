@@ -1,0 +1,595 @@
+{
+  "purpose": "Test whether relief parallax (canopy crowns, flat-ground mosaicker) closes the gap between synthetic seam MAE 20.45 (error_decomposition.json) and the real flight's 43.14 (results/real_data.json), and whether texture contrast amplitude caps the seam once displacement saturates.",
+  "real_flight_seam_mae_mean": 43.14,
+  "real_flight_altitude_m_mean": 40.04,
+  "conditions": [
+    {
+      "condition": "flat_all_on_10px",
+      "texture_sigma": 27.0,
+      "crown_height_m": 0.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 0.0,
+      "height_mean_m_covered": 0.0,
+      "seam_mae_mean": {
+        "mean": 20.45,
+        "sd": 0.489,
+        "per_seed": [
+          21.35,
+          20.45,
+          20.419,
+          20.076,
+          19.956
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 17.706,
+        "sd": 0.137,
+        "per_seed": [
+          17.44,
+          17.81,
+          17.72,
+          17.76,
+          17.8
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.034,
+        "sd": 0.302,
+        "per_seed": [
+          98.55,
+          99.29,
+          98.83,
+          99.15,
+          99.35
+        ]
+      }
+    },
+    {
+      "condition": "crown2.5m_all_on_10px",
+      "texture_sigma": 27.0,
+      "crown_height_m": 2.5,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 20.43,
+      "height_mean_m_covered": 1.28,
+      "seam_mae_mean": {
+        "mean": 20.437,
+        "sd": 0.49,
+        "per_seed": [
+          21.324,
+          20.44,
+          20.444,
+          20.077,
+          19.902
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 17.71,
+        "sd": 0.134,
+        "per_seed": [
+          17.45,
+          17.82,
+          17.72,
+          17.76,
+          17.8
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.034,
+        "sd": 0.302,
+        "per_seed": [
+          98.55,
+          99.29,
+          98.83,
+          99.15,
+          99.35
+        ]
+      }
+    },
+    {
+      "condition": "crown5m_all_on_10px",
+      "texture_sigma": 27.0,
+      "crown_height_m": 5.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 23.46,
+      "height_mean_m_covered": 2.33,
+      "seam_mae_mean": {
+        "mean": 20.508,
+        "sd": 0.49,
+        "per_seed": [
+          21.399,
+          20.5,
+          20.512,
+          20.144,
+          19.983
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 17.702,
+        "sd": 0.13,
+        "per_seed": [
+          17.45,
+          17.8,
+          17.71,
+          17.76,
+          17.79
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.034,
+        "sd": 0.302,
+        "per_seed": [
+          98.55,
+          99.29,
+          98.83,
+          99.15,
+          99.35
+        ]
+      }
+    },
+    {
+      "condition": "crown10m_all_on_10px",
+      "texture_sigma": 27.0,
+      "crown_height_m": 10.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 24.91,
+      "height_mean_m_covered": 4.42,
+      "seam_mae_mean": {
+        "mean": 20.68,
+        "sd": 0.471,
+        "per_seed": [
+          21.54,
+          20.659,
+          20.694,
+          20.302,
+          20.204
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 17.666,
+        "sd": 0.111,
+        "per_seed": [
+          17.45,
+          17.74,
+          17.67,
+          17.72,
+          17.75
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.034,
+        "sd": 0.302,
+        "per_seed": [
+          98.55,
+          99.29,
+          98.83,
+          99.15,
+          99.35
+        ]
+      }
+    },
+    {
+      "condition": "crown15m_all_on_10px",
+      "texture_sigma": 27.0,
+      "crown_height_m": 15.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 25.41,
+      "height_mean_m_covered": 6.52,
+      "seam_mae_mean": {
+        "mean": 20.836,
+        "sd": 0.433,
+        "per_seed": [
+          21.625,
+          20.822,
+          20.848,
+          20.491,
+          20.394
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 17.63,
+        "sd": 0.097,
+        "per_seed": [
+          17.44,
+          17.69,
+          17.64,
+          17.68,
+          17.7
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.034,
+        "sd": 0.302,
+        "per_seed": [
+          98.55,
+          99.29,
+          98.83,
+          99.15,
+          99.35
+        ]
+      }
+    },
+    {
+      "condition": "crown5m_parallax_only",
+      "texture_sigma": 27.0,
+      "crown_height_m": 5.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 23.46,
+      "height_mean_m_covered": 2.33,
+      "seam_mae_mean": {
+        "mean": 5.095,
+        "sd": 0.0,
+        "per_seed": [
+          5.095,
+          5.095,
+          5.095,
+          5.095,
+          5.095
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 24.39,
+        "sd": 0.0,
+        "per_seed": [
+          24.39,
+          24.39,
+          24.39,
+          24.39,
+          24.39
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.54,
+        "sd": 0.0,
+        "per_seed": [
+          99.54,
+          99.54,
+          99.54,
+          99.54,
+          99.54
+        ]
+      }
+    },
+    {
+      "condition": "crown10m_parallax_only",
+      "texture_sigma": 27.0,
+      "crown_height_m": 10.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 24.91,
+      "height_mean_m_covered": 4.42,
+      "seam_mae_mean": {
+        "mean": 5.675,
+        "sd": 0.0,
+        "per_seed": [
+          5.675,
+          5.675,
+          5.675,
+          5.675,
+          5.675
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 23.86,
+        "sd": 0.0,
+        "per_seed": [
+          23.86,
+          23.86,
+          23.86,
+          23.86,
+          23.86
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.54,
+        "sd": 0.0,
+        "per_seed": [
+          99.54,
+          99.54,
+          99.54,
+          99.54,
+          99.54
+        ]
+      }
+    },
+    {
+      "condition": "crown15m_parallax_only",
+      "texture_sigma": 27.0,
+      "crown_height_m": 15.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 25.41,
+      "height_mean_m_covered": 6.52,
+      "seam_mae_mean": {
+        "mean": 6.027,
+        "sd": 0.0,
+        "per_seed": [
+          6.027,
+          6.027,
+          6.027,
+          6.027,
+          6.027
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 23.53,
+        "sd": 0.0,
+        "per_seed": [
+          23.53,
+          23.53,
+          23.53,
+          23.53,
+          23.53
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.54,
+        "sd": 0.0,
+        "per_seed": [
+          99.54,
+          99.54,
+          99.54,
+          99.54,
+          99.54
+        ]
+      }
+    },
+    {
+      "condition": "crown10m_dense_parallax_only",
+      "texture_sigma": 27.0,
+      "crown_height_m": 10.0,
+      "n_crowns": 2000,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 89.04,
+      "height_mean_m_covered": 5.59,
+      "seam_mae_mean": {
+        "mean": 21.207,
+        "sd": 0.0,
+        "per_seed": [
+          21.207,
+          21.207,
+          21.207,
+          21.207,
+          21.207
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 18.14,
+        "sd": 0.0,
+        "per_seed": [
+          18.14,
+          18.14,
+          18.14,
+          18.14,
+          18.14
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.54,
+        "sd": 0.0,
+        "per_seed": [
+          99.54,
+          99.54,
+          99.54,
+          99.54,
+          99.54
+        ]
+      }
+    },
+    {
+      "condition": "crown10m_dense_all_on_10px",
+      "texture_sigma": 27.0,
+      "crown_height_m": 10.0,
+      "n_crowns": 2000,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 89.04,
+      "height_mean_m_covered": 5.59,
+      "seam_mae_mean": {
+        "mean": 21.915,
+        "sd": 0.347,
+        "per_seed": [
+          22.484,
+          22.035,
+          21.935,
+          21.639,
+          21.484
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 17.498,
+        "sd": 0.052,
+        "per_seed": [
+          17.41,
+          17.52,
+          17.47,
+          17.54,
+          17.55
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.034,
+        "sd": 0.302,
+        "per_seed": [
+          98.55,
+          99.29,
+          98.83,
+          99.15,
+          99.35
+        ]
+      }
+    },
+    {
+      "condition": "flat_texture45_all_on_10px",
+      "texture_sigma": 45.0,
+      "crown_height_m": 0.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 0.0,
+      "height_mean_m_covered": 0.0,
+      "seam_mae_mean": {
+        "mean": 27.649,
+        "sd": 0.483,
+        "per_seed": [
+          28.524,
+          27.65,
+          27.66,
+          27.141,
+          27.272
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 14.26,
+        "sd": 0.065,
+        "per_seed": [
+          14.13,
+          14.3,
+          14.28,
+          14.29,
+          14.3
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.034,
+        "sd": 0.302,
+        "per_seed": [
+          98.55,
+          99.29,
+          98.83,
+          99.15,
+          99.35
+        ]
+      }
+    },
+    {
+      "condition": "crown10m_texture45_all_on_10px",
+      "texture_sigma": 45.0,
+      "crown_height_m": 10.0,
+      "n_crowns": 260,
+      "altitude_m": 40.0,
+      "seeds": [
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "height_coverage_pct": 24.91,
+      "height_mean_m_covered": 4.42,
+      "seam_mae_mean": {
+        "mean": 27.781,
+        "sd": 0.464,
+        "per_seed": [
+          28.606,
+          27.762,
+          27.854,
+          27.295,
+          27.387
+        ]
+      },
+      "psnr_db_covered": {
+        "mean": 14.248,
+        "sd": 0.055,
+        "per_seed": [
+          14.14,
+          14.28,
+          14.26,
+          14.28,
+          14.28
+        ]
+      },
+      "coverage_pct": {
+        "mean": 99.034,
+        "sd": 0.302,
+        "per_seed": [
+          98.55,
+          99.29,
+          98.83,
+          99.15,
+          99.35
+        ]
+      }
+    }
+  ]
+}

@@ -9,8 +9,8 @@
     "seam_mae_p95": 11.542,
     "reprojection_err_px_mean": 2.206,
     "reprojection_err_px_p95": 3.703,
-    "frame_latency_ms_mean": 24.44,
-    "frame_latency_ms_p95": 30.02,
+    "frame_latency_ms_mean": 24.4,
+    "frame_latency_ms_p95": 30.0,
     "throughput_fps_this_cpu": 40.9
   },
   "edge_budget_analytic_estimate": {

@@ -1,0 +1,35 @@
+{
+  "dataset": "OpenDroneMap ODMdata brighton_beach (github.com/OpenDroneMap/drone_dataset_brighton_beach, BSD-2-Clause, (c) 2017 Piero Toffanin)",
+  "frames": 18,
+  "camera": "DJI FC300S, 4000x2250",
+  "rel_alt_m_mean": 40.04,
+  "gimbal_pitch_deg_range": [
+    -90.0,
+    -89.9
+  ],
+  "footprint_w_m_mean": 74.7,
+  "canvas_gsd_m_per_px": 0.2,
+  "canvas_px": [
+    832,
+    829
+  ],
+  "coverage_pct_of_footprint_bbox": 50.34,
+  "covered_area_m2": 13888.9,
+  "seam_mae_mean": 43.14,
+  "seam_mae_p95": 59.64,
+  "frame_latency_ms_mean": 88.05,
+  "frame_latency_ms_p95": 116.84,
+  "throughput_fps_this_cpu": 11.4,
+  "notes": "Reported-pose only (EXIF GPS + XMP gimbal yaw), no visual refinement. Seam MAE is dominated by consumer-GPS position error over high-frequency forest canopy; road/shoreline structure aligns coherently (see results/real_mosaic.png).",
+  "finer_gsd_run": {
+    "canvas_gsd_m_per_px": 0.1,
+    "canvas_px": [
+      1663,
+      1658
+    ],
+    "coverage_pct_of_footprint_bbox": 50.47,
+    "seam_mae_mean": 44.8,
+    "frame_latency_ms_mean": 295.38,
+    "throughput_fps_this_cpu": 3.4
+  }
+}

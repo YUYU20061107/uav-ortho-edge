@@ -17,7 +17,7 @@ import numpy as np
 
 
 # ---------------------------------------------------------------- ground truth
-def make_ground_truth(width=1024, height=768, seed=7):
+def make_ground_truth(width=1024, height=768, seed=7, texture_sigma=9.0):
     """Procedural ortho scene: fields, roads, blocks, speckle texture."""
     rng = np.random.default_rng(seed)
     img = np.zeros((height, width, 3), dtype=np.float64)
@@ -40,7 +40,7 @@ def make_ground_truth(width=1024, height=768, seed=7):
         w, h = rng.integers(12, 42), rng.integers(10, 32)
         img[y:y + h, x:x + w] = rng.uniform(120, 210, 3)
     # fine texture so misregistration is measurable
-    img += rng.normal(0, 9, img.shape)
+    img += rng.normal(0, texture_sigma, img.shape)
     return np.clip(img, 0, 255)
 
 
@@ -57,8 +57,35 @@ class Frame:
     gain: float
 
 
+def make_height_map(width=1024, height=768, seed=7, crown_height_m=10.0,
+                    n_crowns=260):
+    """Canopy height field (metres): paraboloid crowns on flat ground.
+
+    Crown radii 8-25 px (1.6-5.0 m at the real run's 0.2 m/px). Heights are
+    max-composited. crown_height_m=0 returns flat ground. Separate RNG stream
+    (seed offset) so the ground-truth texture is untouched.
+    """
+    rng = np.random.default_rng(seed + 100003)
+    hmap = np.zeros((height, width), dtype=np.float64)
+    if crown_height_m <= 0:
+        return hmap
+    yy, xx = np.mgrid[0:height, 0:width]
+    for _ in range(n_crowns):
+        cx, cy = rng.uniform(0, width), rng.uniform(0, height)
+        r = rng.uniform(8, 25)
+        peak = crown_height_m * rng.uniform(0.6, 1.0)
+        x0, x1 = max(0, int(cx - r)), min(width, int(cx + r) + 1)
+        y0, y1 = max(0, int(cy - r)), min(height, int(cy + r) + 1)
+        d2 = ((xx[y0:y1, x0:x1] - cx) ** 2 + (yy[y0:y1, x0:x1] - cy) ** 2) / r ** 2
+        crown = peak * np.clip(1.0 - d2, 0, None)
+        hmap[y0:y1, x0:x1] = np.maximum(hmap[y0:y1, x0:x1], crown)
+    return hmap
+
+
 def flight_stream(gt, frame_w=320, frame_h=240, overlap=0.65, sidelap=0.45,
-                  pose_sigma_px=1.5, heading_sigma_deg=0.4, seed=11):
+                  pose_sigma_px=1.5, heading_sigma_deg=0.4, seed=11,
+                  gain_amp=0.08, noise_sigma=2.5, yaw_wobble_sigma_deg=1.2,
+                  height_map=None, altitude_m=40.0):
     """Lawnmower survey; returns frames sampled by inverse-mapping the canvas."""
     rng = np.random.default_rng(seed)
     H, W = gt.shape[:2]
@@ -74,10 +101,11 @@ def flight_stream(gt, frame_w=320, frame_h=240, overlap=0.65, sidelap=0.45,
     for row, cy in enumerate(ys):
         row_xs = xs if row % 2 == 0 else xs[::-1]
         for cx in row_xs:
-            heading = float(rng.normal(0, 1.2))          # small yaw wobble
-            img = _sample(gt, cx, cy, heading, frame_w, frame_h)
-            gain = float(rng.uniform(0.92, 1.08))        # illumination drift
-            img = np.clip(img * gain + rng.normal(0, 2.5, img.shape), 0, 255)
+            heading = float(rng.normal(0, 1.2)) * (yaw_wobble_sigma_deg / 1.2)  # yaw wobble
+            img = _sample(gt, cx, cy, heading, frame_w, frame_h,
+                          height_map=height_map, altitude_m=altitude_m)
+            gain = 1.0 + (float(rng.uniform(0.92, 1.08)) - 1.0) * (gain_amp / 0.08)  # illumination drift
+            img = np.clip(img * gain + rng.normal(0, 2.5, img.shape) * (noise_sigma / 2.5), 0, 255)
             frames.append(Frame(
                 image=img, true_cx=float(cx), true_cy=float(cy),
                 rep_cx=float(cx + rng.normal(0, pose_sigma_px)),
@@ -88,13 +116,26 @@ def flight_stream(gt, frame_w=320, frame_h=240, overlap=0.65, sidelap=0.45,
     return frames
 
 
-def _sample(gt, cx, cy, heading_deg, fw, fh):
-    """Render a frame: canvas pixels seen through a rotated footprint."""
+def _sample(gt, cx, cy, heading_deg, fw, fh, height_map=None, altitude_m=40.0):
+    """Render a frame: canvas pixels seen through a rotated footprint.
+
+    With a height_map, relief parallax is rendered: a point of height h at
+    ground offset (dx, dy) from nadir appears at offset scaled by
+    altitude/(altitude-h), so frame pixel (u, v) samples the ground at
+    offset scaled by (1 - h/altitude), h read at the nominal ground point
+    (first-order; no occlusion modelling). The mosaicker still assumes flat
+    ground, which is exactly the error under test. Displacement at frame
+    edge (160 px) for h=10 m, altitude=40 m is 40 px, independent of GSD.
+    """
     th = math.radians(heading_deg)
     u, v = np.meshgrid(np.arange(fw) - fw / 2, np.arange(fh) - fh / 2)
-    x = cx + u * math.cos(th) - v * math.sin(th)
-    y = cy + u * math.sin(th) + v * math.cos(th)
-    return _bilinear(gt, x, y)
+    dx = u * math.cos(th) - v * math.sin(th)
+    dy = u * math.sin(th) + v * math.cos(th)
+    if height_map is not None:
+        h = _bilinear(height_map[..., None], cx + dx, cy + dy)[..., 0]
+        scale = 1.0 - np.clip(h, 0, altitude_m * 0.9) / altitude_m
+        dx, dy = dx * scale, dy * scale
+    return _bilinear(gt, cx + dx, cy + dy)
 
 
 def _bilinear(img, x, y):
