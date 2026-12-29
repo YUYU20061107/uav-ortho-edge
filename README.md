@@ -121,6 +121,13 @@ lens distortion model, no rolling shutter; one real sample flight validated
 (section 4.1), no RTK flight yet; pose is trusted (no visual refinement / bundle adjustment),
 so GNSS-denied operation is out of scope for this version.
 
+## Preprint
+
+**Real-Time Generation of UAV Orthoimagery Based on Edge Computing: A Pose-Projection Incremental Mosaicking Method and Compute-Budget Analysis** — Huangyu Rao, Preprints.org, posted 2026-12-29.
+
+- DOI: [10.20944/preprints202612.3083.v1](https://doi.org/10.20944/preprints202612.3083.v1)
+- Public page: https://www.preprints.org/manuscript/202612.3083
+
 ## License
 
 AGPL-3.0 (see `LICENSE`). Copyright (C) 2026 Huangyu Rao.
